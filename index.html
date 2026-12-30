@@ -674,7 +674,7 @@ function answer(qRaw){
   if(/kdy|nejlep|spick|doporuc|kam|mam jet|jet|prijet|ted|teď/.test(q) || true){
     const w=bestWindows(now,4,3); if(!w.length) return "V příštích 4 hodinách už nic velkého nepřistává. Zkus „zítra ráno“.";
     const b=w.sort((a,c)=>c.x-a.x)[0]; const T=b.x1>b.x2?"T1":"T2";
-    return `<b>Buď u ${T} v ${hhmm(addMin(b.t,-cfg.lead))}.</b>\nMezi ${hhmm(b.t)} a ${hhmm(b.e)} u taxi s kufry ≈ ${Math.round(b.p)} lidí z ${b.fl.length} letadel (${[...new Set(b.fl.map(f=>f.city))].slice(0,4).join(", ")}), z nich ≈ ${b.x} si vezme taxi → práce pro ≈ <b>${T==="T1"?b.c1:b.c2} vozů u ${T}</b>.\nDalší okna: ${w.filter(x=>x!==b).sort((a,c)=>a.t-c.t).map(x=>`${hhmm(x.t)} ${x.x1>x.x2?"T1":"T2"} (≈${Math.max(x.c1,x.c2)} vozů)`).join(", ")||"–"}\nOdhad z typu letů; živé odchylky sleduj v záložce Teď.`; }
+    return `<b>Buď u ${T} v ${hhmm(addMin(b.t,-cfg.lead))}.</b>\nMezi ${hhmm(b.t)} a ${hhmm(b.e)} u taxi s kufry ≈ ${Math.round(b.p)} lidí z ${b.fl.length} letadel (${[...new Set(b.fl.map(f=>f.city))].slice(0,4).join(", ")}), z nich ≈ ${Math.floor(b.x+1e-9)} si vezme taxi → práce pro ≈ <b>${T==="T1"?b.c1:b.c2} vozů u ${T}</b>.\nDalší okna: ${w.filter(x=>x!==b).sort((a,c)=>a.t-c.t).map(x=>`${hhmm(x.t)} ${x.x1>x.x2?"T1":"T2"} (≈${Math.max(x.c1,x.c2)} vozů)`).join(", ")||"–"}\nOdhad z typu letů; živé odchylky sleduj v záložce Teď.`; }
 }
 function ask(txt){ if(!txt.trim()) return; say(esc(txt),true); try{ say(answer(txt)); }catch(e){ say("Tomu nerozumím. Zkus číslo letu, město nebo „kdy mám přijet“."); } $("#ask").value=""; }
 
