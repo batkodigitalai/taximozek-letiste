@@ -160,7 +160,7 @@ nav button.on svg{stroke:var(--acc)}
 <body>
 <header><div class="wrap">
   <div class="top">
-    <div class="brand"><div class="logo">✈</div><div><h1>TaxiMozek · Letiště Praha</h1><small>Kdy být u terminálu, abys nečekal</small></div></div>
+    <div class="brand"><div class="logo">✈</div><div><h1>TaxiMozek · Letiště Praha</h1><small>Kdy být u terminálu, abyste nečekal</small></div></div>
     <div class="clock"><b id="clock">--:--</b><span id="date"></span></div>
   </div>
   <div class="src" id="src"><i></i><span>načítám tabuli…</span></div>
@@ -187,7 +187,7 @@ nav button.on svg{stroke:var(--acc)}
     <h2>Graf · kolik vozů najde zákazníka (po 15 min)</h2>
     <div class="chips" id="rangeChips"><button class="chip on" data-r="12h">Teď + 11 h</button><button class="chip" data-r="day">Dnes celý den</button><button class="chip" data-r="tom">Zítra</button></div>
     <div id="chart"></div>
-    <div class="legend"><span><i style="background:var(--t1)"></i>T1 mimo Schengen</span><span><i style="background:var(--t2)"></i>T2 Schengen</span><span>· klepni na sloupec</span></div>
+    <div class="legend"><span><i style="background:var(--t1)"></i>T1 mimo Schengen</span><span><i style="background:var(--t2)"></i>T2 Schengen</span><span>· klepn\u011Bte na sloupec</span></div>
     <div id="barDetail"></div>
   </div>
 
@@ -216,7 +216,7 @@ nav button.on svg{stroke:var(--acc)}
 <!-- ===== ZEPTAT SE ===== -->
 <section class="view" id="v-ask">
   <div class="card">
-    <h2>Zeptej se tabule</h2>
+    <h2>Zeptejte se tabule</h2>
     <div class="search">
       <input id="ask" placeholder="např. „kdy mám být u T1“ nebo „OK 617“" autocomplete="off">
       <button class="btn mic" id="mic" title="Diktovat" style="display:none">🎤</button>
@@ -240,11 +240,11 @@ nav button.on svg{stroke:var(--acc)}
 <section class="view" id="v-set">
   <div class="card">
     <h2>Jak počítám „kdy jsou lidi s kufry u taxi“</h2>
-    <div class="hint" style="margin-top:0">Výchozí je <b>očekávaný čas přistání z tabule</b> (dřívější přílet i zpoždění se počítá). K němu se přičte cesta: vystoupení, (T1) pasovka, čekání na kufry, cesta ke stanovišti taxi. Všechno jsou <b>odhady</b> – doladíš podle vlastních zkušeností.</div>
+    <div class="hint" style="margin-top:0">Výchozí je <b>očekávaný čas přistání z tabule</b> (dřívější přílet i zpoždění se počítá). K němu se přičte cesta: vystoupení, (T1) pasovka, čekání na kufry, cesta ke stanovišti taxi. Všechno jsou <b>odhady</b> – doladíte podle vlastních zkušeností.</div>
     <div class="row"><div><label>T2 Schengen – přistání → hlavní proud u taxi</label><small>vystoupení, kufry, cesta ke stanovišti</small></div><input type="range" id="offT2" min="20" max="75" step="1"><output id="offT2v"></output></div>
     <div class="row"><div><label>T1 mimo Schengen – přistání → hlavní proud u taxi</label><small>navíc pasová kontrola</small></div><input type="range" id="offT1" min="30" max="120" step="1"><output id="offT1v"></output></div>
     <div class="row"><div><label>Rozptyl lidí (± min)</label><small>první lidi u taxi = hlavní proud − rozptyl, poslední +1,5×</small></div><input type="range" id="spread" min="4" max="25" step="1"><output id="spreadv"></output></div>
-    <div class="row"><div><label>Předstih taxikáře</label><small>buď u terminálu tolik minut před prvními lidmi</small></div><input type="range" id="lead" min="0" max="20" step="1"><output id="leadv"></output></div>
+    <div class="row"><div><label>Předstih taxikáře</label><small>buďte u terminálu tolik minut před prvními lidmi</small></div><input type="range" id="lead" min="0" max="20" step="1"><output id="leadv"></output></div>
     <div class="row"><div><label>Obsazenost letadel</label><small>násobek typické obsazenosti dopravce (1,0 = tabulka; v sezóně 1,1)</small></div><input type="range" id="lfMul" min="0.6" max="1.15" step="0.05"><output id="lfMulv"></output></div>
     <div class="row"><div><label>Kolik lidí si bere taxi</label><small>násobek podílu podle trasy (dálkové/byznys 15–22 %, low-cost 5–8 %, dovolenkové 3–5 %)</small></div><input type="range" id="shareMul" min="0.5" max="2" step="0.1"><output id="shareMulv"></output></div>
     <div class="row"><div><label>Osob na jeden vůz</label><small>páry, rodiny → průměr</small></div><input type="range" id="perCab" min="1" max="3" step="0.1"><output id="perCabv"></output></div>
@@ -255,7 +255,7 @@ nav button.on svg{stroke:var(--acc)}
   </div>
   <div class="card">
     <h2>O aplikaci</h2>
-    <div class="hint">Zdroj: oficiální příletová tabule Letiště Václava Havla Praha (api.prg.aero). Tabule letiště neposílá typ letadla – doplňuji <b>typický stroj dopravce</b> na linkách do Prahy (tabulka 50 dopravců). Obsazenost, kupní síla trasy a podíl lidí, kteří si vezmou taxi, jsou <b>odhady</b>, ne údaj letiště; násobky si upravíš nahoře podle vlastní zkušenosti. T1 = lety mimo Schengen (Londýn, Istanbul, Dubaj, Tel Aviv…), T2 = Schengen.<br><br>Přidej si stránku na plochu telefonu (Chrome → ⋮ → Přidat na plochu) a máš ji jako appku.<br><br>BATKO.DIGITAL.AI pro TaxiMozek · verze 2.0 · časy podle očekávaného přistání, řazeno podle času u taxi</div>
+    <div class="hint">Zdroj: oficiální příletová tabule Letiště Václava Havla Praha (api.prg.aero). Tabule letiště neposílá typ letadla – doplňuji <b>typický stroj dopravce</b> na linkách do Prahy (tabulka 50 dopravců). Obsazenost, kupní síla trasy a podíl lidí, kteří si vezmou taxi, jsou <b>odhady</b>, ne údaj letiště; násobky si upravíte nahoře podle vlastní zkušenosti. T1 = lety mimo Schengen (Londýn, Istanbul, Dubaj, Tel Aviv…), T2 = Schengen.<br><br>Přidejte si stránku na plochu telefonu (Chrome → ⋮ → Přidat na plochu) a máte ji jako appku.<br><br>BATKO.DIGITAL.AI pro TaxiMozek · verze 2.0 · časy podle očekávaného přistání, řazeno podle času u taxi</div>
   </div>
 </section>
 
@@ -513,9 +513,9 @@ function flRow(f, hit){
   const now=NOW(), live=!f.cancelled&&!f.cargo;
   const done = live && now>f.last, emerging = live && now>=f.first && now<=f.last;
   const dm = Math.round((f.due-now)/60000), am = Math.round((f.eta-now)/60000);
-  const st = f.cancelled?"zrušen":(f.cargo?"cargo":(done?"hotovo":(emerging?"lidi vycházejí":(dm<90?`buď tam za ${dm} min`:"buď tam "+hhmm(f.due)))));
+  const st = f.cancelled?"zrušen":(f.cargo?"cargo":(done?"hotovo":(emerging?"lidi vycházejí":(dm<90?`buďte tam za ${dm} min`:"buďte tam "+hhmm(f.due)))));
   const air = f.landed?"přistál":(am<=0?"přistává":(am<90?`přistane za ${am} min`:`přistane ${hhmm(f.eta)}`));
-  const left = live ? `<b>${hhmm(f.due)}</b><small>buď u ${f.term}</small>` : `<b>${hhmm(f.eta)}</b>`;
+  const left = live ? `<b>${hhmm(f.due)}</b><small>buďte u ${f.term}</small>` : `<b>${hhmm(f.eta)}</b>`;
   return `<div class="fl ${f.cancelled?"cancel":""} ${done?"done":""} ${hit?"hit":""}">
     <div class="t">${left}</div>
     <div class="m"><b>${esc(f.city)} <span class="tag ${f.term}">${f.term}</span></b>
@@ -555,11 +555,11 @@ function renderNow(){
   $("#waves").innerHTML = shown.length ? shown.slice(0,14).map(w=>{
     const fl=w.fl.slice(0,3).map(([f])=>`${esc(f.city)} ${esc(f.no)} (přist. ${hhmm(f.eta)}${f.dev>=10?`, +${f.dev}`:(f.dev<=-10?`, ${f.dev}`:"")})`).join(" · ");
     const nowTag = w.be<=now;
-    return `<div class="wave ${w.T}"><div class="when"><b>${nowTag?"TEĎ":hhmm(w.be)}</b><span>buď u ${w.T}</span></div>
+    return `<div class="wave ${w.T}"><div class="when"><b>${nowTag?"TEĎ":hhmm(w.be)}</b><span>buďte u ${w.T}</span></div>
       <div class="what"><b>≈ ${w.c} ${w.c===1?"vůz":(w.c<5?"vozy":"vozů")}</b> <small>lidi s kufry u taxi ${hhmm(w.t)}–${hhmm(w.e)}</small><div class="meter"><i style="width:${Math.round(w.c/mxc*100)}%"></i></div><div class="d">${fl}</div></div>
       <div class="star">${top.has(w)?"★":""}</div></div>`;
   }).join("") : `<div class="empty">V příštích 5 hodinách tady nic podstatného.</div>`;
-  $("#waveHint").textContent = `„Buď u“ = ${cfg.lead} min před prvními lidmi s kufry u taxi. Čas se počítá z očekaného přistání (zpoždění i dřívější přílet) + cesta k taxi. Vozy = lidi na taxi ÷ ${cfg.perCab} os. na vůz. Vše odhad.`;
+  $("#waveHint").textContent = `„Buďte u“ = ${cfg.lead} min před prvními lidmi s kufry u taxi. Čas se počítá z očekaného přistání (zpoždění i dřívější přílet) + cesta k taxi. Vozy = lidi na taxi ÷ ${cfg.perCab} os. na vůz. Vše odhad.`;
 
   renderChart();
 
@@ -623,7 +623,7 @@ function renderBoard(){
 const CITIES = {"londyn":["LHR","LGW","STN","LTN","LCY","SEN"],"london":["LHR","LGW","STN","LTN","LCY"],"pariz":["CDG","ORY","BVA"],"paris":["CDG","ORY","BVA"],"milan":["MXP","LIN","BGY"],"milano":["MXP","LIN","BGY"],"rim":["FCO","CIA"],"roma":["FCO","CIA"],"frankfurt":["FRA","HHN"],"amsterdam":["AMS"],"istanbul":["IST","SAW"],"dubaj":["DXB","DWC"],"dubai":["DXB","DWC"],"telaviv":["TLV"],"moskva":["SVO","DME","VKO"],"newyork":["JFK","EWR"],"soul":["ICN"],"peking":["PEK","PKX"],"tchajpej":["TPE"],"taipei":["TPE"],"doha":["DOH"],"abudhabi":["AUH"],"varsava":["WAW","WMI"],"viden":["VIE"],"curych":["ZRH"],"zurich":["ZRH"],"brusel":["BRU","CRL"],"kodan":["CPH"],"madrid":["MAD"],"barcelona":["BCN"],"manchester":["MAN"],"dublin":["DUB"],"mnichov":["MUC"],"atény":["ATH"],"ateny":["ATH"],"lisabon":["LIS"],"helsinky":["HEL"],"stockholm":["ARN"],"oslo":["OSL"],"edinburgh":["EDI"],"bukurest":["OTP"],"sofie":["SOF"],"belehrad":["BEG"],"riga":["RIX"],"hurghada":["HRG"],"marsaalam":["RMF"],"kahira":["CAI"],"jerevan":["EVN"],"tbilisi":["TBS"],"larnaka":["LCA"],"malaga":["AGP"],"palma":["PMI"],"benatky":["VCE","TSF"],"neapol":["NAP"],"bologna":["BLQ"],"turin":["TRN"],"nice":["NCE"],"lyon":["LYS"],"zeneva":["GVA"],"hamburk":["HAM"],"berlin":["BER"],"dusseldorf":["DUS"],"kolin":["CGN"],"stuttgart":["STR"],"luxemburk":["LUX"],"birmingham":["BHX"],"bristol":["BRS"],"glasgow":["GLA"],"liverpool":["LPL"],"newcastle":["NCL"],"leeds":["LBA"],"belfast":["BFS"],"kyjev":["KBP","IEV"],"kisinev":["RMO","KIV"],"tirana":["TIA"],"skopje":["SKP"],"podgorica":["TGD"],"split":["SPU"],"zadar":["ZAD"],"dubrovnik":["DBV"],"sevilla":["SVQ"],"valencie":["VLC"],"alicante":["ALC"],"bilbao":["BIO"],"porto":["OPO"],"marrakes":["RAK"],"antalya":["AYT"],"baku":["GYD"],"astana":["NQZ"],"almaty":["ALA"],"taskent":["TAS"],"hanoj":["HAN"],"phuquoc":["PQC"],"zanzibar":["ZNZ"],"sharjah":["SHJ"],"sardzah":["SHJ"],"dilli":["DEL"],"bangkok":["BKK"],"kutaisi":["KUT"],"malta":["MLA"],"kreta":["HER","CHQ"],"heraklion":["HER"],"rhodos":["RHO"],"soluň":["SKG"],"solun":["SKG"],"katanie":["CTA"],"palermo":["PMO"],"bari":["BRI"],"eindhoven":["EIN"],"billund":["BLL"],"goteborg":["GOT"],"tallinn":["TLL"],"vilnius":["VNO"],"gdansk":["GDN"],"krakov":["KRK"],"wroclaw":["WRO"],"katovice":["KTW"],"ostrava":["OSR"],"kosice":["KSC"],"brno":["BRQ"],"budapest":["BUD"],"budapest":["BUD"],"lublan":["LJU"],"zahreb":["ZAG"],"sarajevo":["SJJ"]};
 const strip = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9: ]/g,"").trim();
 function say(txt, user){ const d=document.createElement("div"); d.className="ans"+(user?" user":""); d.innerHTML=txt; $("#chat").prepend(d); }
-function listTxt(arr,max=8){ return arr.slice(0,max).map(f=>`${hhmm(f.eta)} ${f.city} <span class="tag ${f.term}">${f.term}</span> ${f.no}${f.dev>=10?` <b style="color:var(--red)">+${f.dev}</b>`:""}${f.cancelled?" <b style=\"color:var(--red)\">zrušen</b>":""} → buď u ${f.term} v ${hhmm(f.due)}`).join("\n")+(arr.length>max?`\n… a dalších ${arr.length-max}`:""); }
+function listTxt(arr,max=8){ return arr.slice(0,max).map(f=>`${hhmm(f.eta)} ${f.city} <span class="tag ${f.term}">${f.term}</span> ${f.no}${f.dev>=10?` <b style="color:var(--red)">+${f.dev}</b>`:""}${f.cancelled?" <b style=\"color:var(--red)\">zrušen</b>":""} → buďte u ${f.term} v ${hhmm(f.due)}`).join("\n")+(arr.length>max?`\n… a dalších ${arr.length-max}`:""); }
 function answer(qRaw){
   const q=strip(qRaw), qq=q.replace(/\s+/g,""); const now=NOW();
   const act=flights.filter(f=>!f.cancelled&&!f.cargo);
@@ -637,7 +637,7 @@ function answer(qRaw){
     const hits=flights.filter(f=>f.no.replace(/\s+/g,"")===code || f.no.replace(/\s+/g,"").endsWith(fm[2])&&f.no.startsWith(fm[1]));
     if(hits.length){ const f=hits.find(x=>dayKey(x.plan)===todayKey()&&!x.landed)||hits[0];
       return `<b>${esc(f.no)} z ${esc(f.city)}</b> · ${f.term==="T1"?"Terminál 1 (mimo Schengen)":"Terminál 2 (Schengen)"}\nPlán ${hhmm(f.plan)}${f.exp?`, očekáváno <b>${hhmm(f.exp)}</b> (${f.dev>0?"+":""}${f.dev} min)`:""}${f.landed?" · už přistál":""}${f.cancelled?" · <b>ZRUŠEN</b>":""}\n${f.cancelled?"":`${esc(f.ac)}, ${f.seats} míst, obsazenost ≈ ${Math.round(f.lf*100)} % → ≈ <b>${f.pax} lidí</b>, kupní síla ${"●".repeat(f.power)}${"○".repeat(5-f.power)}\nNa taxi ≈ <b>${f.taxi} lidí</b> → práce pro ≈ <b>${f.cabs} vozů</b>\nLidi s kufry u taxi ≈ <b>${hhmm(f.out)}</b> (${hhmm(f.first)}–${hhmm(f.last)}) → taxikář má být u ${f.term} v <b>${hhmm(f.due)}</b>.`}\n${dayKey(f.plan)!==todayKey()?`(let je ${fmtDate(f.plan)})`:""}`; }
-    if(!/[a-z]{4,}/.test(q)) return `Let <b>${esc(code)}</b> na tabuli (dnes až ${fmtDate(flights[flights.length-1]?.plan||NOW())}) nevidím. Zkontroluj číslo – nebo zkus město, odkud letí.`;
+    if(!/[a-z]{4,}/.test(q)) return `Let <b>${esc(code)}</b> na tabuli (dnes až ${fmtDate(flights[flights.length-1]?.plan||NOW())}) nevidím. Zkontrolujte číslo – nebo zkuste město, odkud letí.`;
   }
   // 2) kód letiště / město / dopravce
   let codes=null; for(const k in CITIES){ if(qq.includes(k)) { codes=CITIES[k]; break; } }
@@ -654,7 +654,7 @@ function answer(qRaw){
     const p1=w.filter(f=>f.term==="T1").reduce((a,f)=>a+f.pax,0), p2=w.filter(f=>f.term==="T2").reduce((a,f)=>a+f.pax,0);
     const b1=bestWindows(now,2,1).filter(x=>x.p1>x.p2)[0], b2=bestWindows(now,2,1).filter(x=>x.p2>=x.p1)[0];
     const k1=Math.ceil(w.filter(f=>f.term==="T1").reduce((a,f)=>a+f.taxi,0)/cfg.perCab), k2=Math.ceil(w.filter(f=>f.term==="T2").reduce((a,f)=>a+f.taxi,0)/cfg.perCab);
-    return `<b>Příští 2 hodiny:</b> T1 ≈ ${p1} lidí → práce pro ≈ <b>${k1} vozů</b> (${w.filter(f=>f.term==="T1").length} letů), T2 ≈ ${p2} lidí → ≈ <b>${k2} vozů</b> (${w.filter(f=>f.term==="T2").length} letů).\n→ ${k1>k2?"<b>Jeď k T1</b> (mimo Schengen – delší cesta, ale víc dálkových pasažérů s kufry)":"<b>Jeď k T2</b> (Schengen – lidi vycházejí rychle po přistání)"}.${p1&&p2?`\nNejsilnější chvíle: ${hhmm(bestWindows(now,2,1)[0]?.t)}–${hhmm(bestWindows(now,2,1)[0]?.e)}.`:""}`; }
+    return `<b>Příští 2 hodiny:</b> T1 ≈ ${p1} lidí → práce pro ≈ <b>${k1} vozů</b> (${w.filter(f=>f.term==="T1").length} letů), T2 ≈ ${p2} lidí → ≈ <b>${k2} vozů</b> (${w.filter(f=>f.term==="T2").length} letů).\n→ ${k1>k2?"<b>Jeďte k T1</b> (mimo Schengen – delší cesta, ale víc dálkových pasažérů s kufry)":"<b>Jeďte k T2</b> (Schengen – lidi vycházejí rychle po přistání)"}.${p1&&p2?`\nNejsilnější chvíle: ${hhmm(bestWindows(now,2,1)[0]?.t)}–${hhmm(bestWindows(now,2,1)[0]?.e)}.`:""}`; }
   // 5) klid
   if(/klid|pauza|prestav|obed|kdy nic|volno|nejmin/.test(q)){ const t0=f15(now), s=series(t0,60);
     const quiet=[]; for(let i=0;i<60;i++){ if((s[i].x1+s[i].x2)/cfg.perCab<1){ if(quiet.length&&quiet[quiet.length-1].e===i) quiet[quiet.length-1].e=i+1; else quiet.push({s:i,e:i+1}); } }
@@ -672,11 +672,11 @@ function answer(qRaw){
     return `<b>Zítra ${fmtDate(new Date(base+"T12:00:00"))}: ${d.length} letů, ≈ ${d.reduce((a,f)=>a+f.pax,0)} lidí</b> (ráno ${morn.length}, večer ${eve.length})\nNejsilnější okna: ${w.map(x=>`${hhmm(x.t)} ${x.x1>x.x2?"T1":"T2"} (≈${Math.max(x.c1,x.c2)} vozů)`).join(", ")}\nPrvní let ${hhmm(part[0]?.eta)} ${part[0]?.city||""}, poslední ${hhmm(part[part.length-1]?.eta)} ${part[part.length-1]?.city||""}.`; }
   // 8) kdy přijet (výchozí doporučení)
   if(/kdy|nejlep|spick|doporuc|kam|mam jet|jet|prijet|ted|teď/.test(q) || true){
-    const w=bestWindows(now,4,3); if(!w.length) return "V příštích 4 hodinách už nic velkého nepřistává. Zkus „zítra ráno“.";
+    const w=bestWindows(now,4,3); if(!w.length) return "V příštích 4 hodinách už nic velkého nepřistává. Zkuste „zítra ráno“.";
     const b=w.sort((a,c)=>c.x-a.x)[0]; const T=b.x1>b.x2?"T1":"T2";
-    return `<b>Buď u ${T} v ${hhmm(addMin(b.t,-cfg.lead))}.</b>\nMezi ${hhmm(b.t)} a ${hhmm(b.e)} u taxi s kufry ≈ ${Math.round(b.p)} lidí z ${b.fl.length} letadel (${[...new Set(b.fl.map(f=>f.city))].slice(0,4).join(", ")}), z nich ≈ ${Math.floor(b.x+1e-9)} si vezme taxi → práce pro ≈ <b>${T==="T1"?b.c1:b.c2} vozů u ${T}</b>.\nDalší okna: ${w.filter(x=>x!==b).sort((a,c)=>a.t-c.t).map(x=>`${hhmm(x.t)} ${x.x1>x.x2?"T1":"T2"} (≈${Math.max(x.c1,x.c2)} vozů)`).join(", ")||"–"}\nOdhad z typu letů; živé odchylky sleduj v záložce Teď.`; }
+    return `<b>Buďte u ${T} v ${hhmm(addMin(b.t,-cfg.lead))}.</b>\nMezi ${hhmm(b.t)} a ${hhmm(b.e)} u taxi s kufry ≈ ${Math.round(b.p)} lidí z ${b.fl.length} letadel (${[...new Set(b.fl.map(f=>f.city))].slice(0,4).join(", ")}), z nich ≈ ${Math.floor(b.x+1e-9)} si vezme taxi → práce pro ≈ <b>${T==="T1"?b.c1:b.c2} vozů u ${T}</b>.\nDalší okna: ${w.filter(x=>x!==b).sort((a,c)=>a.t-c.t).map(x=>`${hhmm(x.t)} ${x.x1>x.x2?"T1":"T2"} (≈${Math.max(x.c1,x.c2)} vozů)`).join(", ")||"–"}\nOdhad z typu letů; živé odchylky sledujte v záložce Teď.`; }
 }
-function ask(txt){ if(!txt.trim()) return; say(esc(txt),true); try{ say(answer(txt)); }catch(e){ say("Tomu nerozumím. Zkus číslo letu, město nebo „kdy mám přijet“."); } $("#ask").value=""; }
+function ask(txt){ if(!txt.trim()) return; say(esc(txt),true); try{ say(answer(txt)); }catch(e){ say("Tomu nerozumím. Zkuste číslo letu, město nebo „kdy mám přijet“."); } $("#ask").value=""; }
 
 /* ============ NASTAVENÍ ============ */
 function renderSet(){
