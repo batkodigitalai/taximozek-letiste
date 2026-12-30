@@ -1,5 +1,9 @@
 # TaxiMozek · Letiště Praha
 
+> **Od 30. 12. 2026 stránka jen přesměrovává na https://pro.batkoai.cz/.**
+> Úložiště nemazat ani neskrývat: větev `data` (prilety.json) je záloha příletů pro placenou verzi.
+> Původní aplikace je v `index.src.txt` a v historii (commit 5574ec5).
+
 Mobilní webová aplikace pro taxikáře: **kdy být u T1/T2, aby nečekali.**
 Zdroj dat: oficiální příletová tabule Letiště Praha (api.prg.aero), živě každé 2 minuty.
 
